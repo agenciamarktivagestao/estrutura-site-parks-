@@ -1,0 +1,92 @@
+<section class="page" data-route="contato" data-title="Contato · Fale com um especialista · PARKS Data Centers" data-desc="Fale com um especialista da PARKS Data Centers. Av. Cruzeiro, 530, Distrito Industrial, Cachoeirinha (RS)." hidden>
+  <div class="tierhero" style="padding-bottom:56px">
+    <div class="wrap stack--lg">
+      <nav class="crumbs" aria-label="Trilha"><a href="#inicio">Início</a><svg><use href="#i-chev-r"/></svg><span>Contato</span></nav>
+      <h1 class="h1" style="max-width:20ch">Fale com um especialista</h1>
+      <p class="lead" style="color:#dbe2f3">Conte um pouco sobre a sua operação. O time da Parks retorna pelo canal que você preferir, por e-mail, ligação ou WhatsApp.</p>
+    </div>
+  </div>
+  <section class="band band--paper">
+    <div class="wrap contact">
+      <div class="card card--form" data-rv>
+        <div class="form__head"><span class="kicker">Mais informações</span><p class="muted">Campos com * são obrigatórios.</p></div>
+        <form class="form" data-demo-form novalidate>
+          <div class="field"><label for="cNome">Nome *</label><input id="cNome" name="nome" autocomplete="name" placeholder="Seu nome completo" required></div>
+          <div class="field"><label for="cEmpresa">Empresa *</label><input id="cEmpresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa" required></div>
+          <div class="field"><label for="cEmail">E-mail corporativo *</label><input id="cEmail" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br" required></div>
+          <div class="field"><label for="cFone">Telefone / WhatsApp</label><input id="cFone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(51) 00000-0000"></div>
+
+          <div class="field"><label for="cAssunto">Assunto *</label>
+            <select id="cAssunto" name="assunto" required>
+              <option value="" selected disabled>Selecione o assunto</option>
+              <option>Informações gerais</option>
+              <option>Proposta comercial</option>
+              <option>Dúvidas técnicas</option>
+              <option>Parcerias</option>
+              <option>Imprensa</option>
+              <option>Outros</option>
+            </select>
+          </div>
+          <fieldset class="field choice">
+            <legend>Deseja realizar uma visita presencial?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="visita" value="Não" checked data-visit="0"><span><i class="opt__dot"></i><svg><use href="#i-x"/></svg>Não</span></label>
+              <label class="opt"><input type="radio" name="visita" value="Sim" data-visit="1"><span><i class="opt__dot"></i><svg class="ok"><use href="#i-check"/></svg>Sim</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field field--full visit" id="visitWhen" hidden>
+            <div class="visit__grid">
+              <div class="field"><label for="cData">Data preferida</label><input id="cData" name="data_visita" type="date"></div>
+              <fieldset class="field choice">
+                <legend>Período</legend>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="periodo" value="Manhã" checked><span><i class="opt__dot"></i>Manhã</span></label>
+                  <label class="opt"><input type="radio" name="periodo" value="Tarde"><span><i class="opt__dot"></i>Tarde</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <fieldset class="field field--full choice">
+            <legend>Como prefere ser contatado?</legend>
+            <div class="opts opts--3">
+              <label class="opt"><input type="radio" name="canal" value="E-mail" checked><span><i class="opt__dot"></i><svg class="ico-mail"><use href="#i-mail"/></svg>Via e-mail</span></label>
+              <label class="opt"><input type="radio" name="canal" value="Ligação"><span><i class="opt__dot"></i><svg class="ok"><use href="#i-phone"/></svg>Ligação</span></label>
+              <label class="opt"><input type="radio" name="canal" value="WhatsApp"><span><i class="opt__dot"></i><svg class="ico-wa"><use href="#i-wa"/></svg>WhatsApp</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field field--full choice">
+            <legend>Soluções de interesse <span class="muted">(opcional)</span></legend>
+            <div class="tags">
+              <label class="tagc"><input type="checkbox" name="solucoes" value="Colocation"><span>Colocation</span></label>
+              <label class="tagc"><input type="checkbox" name="solucoes" value="Parks Cloud"><span>Parks Cloud</span></label>
+              <label class="tagc"><input type="checkbox" name="solucoes" value="Cibersegurança"><span>Cibersegurança</span></label>
+              <label class="tagc"><input type="checkbox" name="solucoes" value="Backup gerenciado"><span>Backup gerenciado</span></label>
+              <label class="tagc"><input type="checkbox" name="solucoes" value="Disaster Recovery"><span>Disaster Recovery</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field field--full"><label for="cMsg">Mensagem *</label><textarea id="cMsg" name="mensagem" placeholder="Descreva como podemos ajudá-lo..." required></textarea></div>
+          <label class="consent field--full"><input type="checkbox" name="lgpd" required><span>Autorizo a PARKS Data Centers a usar meus dados para retornar este contato, conforme a LGPD.</span></label>
+          <div class="form__foot"><span class="form__note">Formulário de demonstração. No site publicado, o envio vai para o time comercial.</span><button class="btn btn--primary" type="submit">Enviar mensagem <svg><use href="#i-arrow"/></svg></button></div>
+        </form>
+      </div>
+      <div class="stack--lg" data-rv style="--d:120ms">
+        <a class="wacard" data-wa href="#contato" target="_blank" rel="noopener">
+          <span class="wacard__ico"><svg><use href="#i-wa"/></svg></span>
+          <span><b>Atendimento pelo WhatsApp</b><small>Fale direto com um consultor comercial</small></span>
+          <svg class="wacard__go"><use href="#i-arrow"/></svg>
+        </a>
+        <div class="card">
+          <div class="contact-row"><span>E-mail</span><b>contato@parks.com.br</b><button class="copy" type="button" data-copy="contato@parks.com.br">Copiar e-mail</button></div>
+          <div class="contact-row"><span>Endereço</span><b>Av. Cruzeiro, 530 · Distrito Industrial</b><p class="muted">Cachoeirinha · RS · Região Metropolitana de Porto Alegre</p></div>
+          <div class="contact-row"><span>Site</span><b>parksdatacenters.com.br</b></div>
+          <div class="contact-row"><span>Parks Cloud</span><b>pws.cloud</b></div>
+        </div>
+        <div class="media" style="aspect-ratio:16/10"><img src="img/proj-portaria.webp" alt="Portaria do data center PARKS (projeto)" loading="lazy" decoding="async" width="1600" height="900"><span class="media__cap">Portaria · projeto arquitetônico</span></div>
+      </div>
+    </div>
+  </section>
+</section>

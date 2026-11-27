@@ -1,0 +1,152 @@
+<section class="page" data-route="tier-iii" data-title="O que é data center Tier III · Uptime Institute · PARKS" data-desc="Entenda o padrão Tier III do Uptime Institute: manutenção concorrente, redundância N+1, roteamento duplo e 99,982% de disponibilidade de referência." hidden>
+  <div class="tierhero">
+    <div class="wrap tierhero__grid">
+      <div class="stack--lg">
+        <nav class="crumbs" aria-label="Trilha"><a href="#inicio">Início</a><svg><use href="#i-chev-r"/></svg><span>Tier III</span></nav>
+        <h1 class="h1">Tier III: sua operação não para nem na manutenção</h1>
+        <p class="lead" style="color:#dbe2f3">O Uptime Institute criou, há mais de 30 anos, o padrão mundial de classificação de data centers, alinhado à norma ANSI/TIA-942. O Tier III exige manutenção concorrente: qualquer componente crítico pode ser trocado sem desligar a carga de TI.</p>
+        <div class="btns on-dark"><button class="btn btn--light" type="button" data-goto="simulador">Testar o simulador <svg><use href="#i-arrow"/></svg></button><button class="btn btn--outline" type="button" data-goto="comparativo">Comparar os níveis</button></div>
+      </div>
+      <div class="tierbadge" style="justify-self:center">
+        <div class="gauge" data-gauge data-rv>
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge__ticks" cx="60" cy="60" r="56"/><circle class="gauge__bg" cx="60" cy="60" r="48"/><circle class="gauge__val" cx="60" cy="60" r="48"/></svg>
+          <div class="gauge__c"><small>PARKS</small><b>TIER III</b><span class="tnum">99,982%</span></div>
+        </div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>99,982% de disponibilidade</li>
+          <li><svg><use href="#i-check"/></svg>Máximo de 1,6 h de parada por ano</li>
+          <li><svg><use href="#i-check"/></svg>N+1 em energia e refrigeração</li>
+          <li><svg><use href="#i-check"/></svg>Dois caminhos de distribuição</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="band band--white">
+    <div class="wrap">
+      <div class="cards cards--4">
+        <div class="card" data-rv><span class="card__ico"><svg><use href="#i-wrench"/></svg></span><span class="card__t">Manutenção concorrente</span><p class="card__d">Manutenções planejadas acontecem com a operação ligada, sem janela de desligamento para o cliente.</p></div>
+        <div class="card" data-rv style="--d:80ms"><span class="card__ico"><svg><use href="#i-bolt"/></svg></span><span class="card__t">Redundância N+1</span><p class="card__d">Energia e refrigeração com pelo menos uma unidade reserva em cada sistema crítico.</p></div>
+        <div class="card" data-rv style="--d:160ms"><span class="card__ico"><svg><use href="#i-chart"/></svg></span><span class="card__t">99,982% disponível</span><p class="card__d">Referência de no máximo cerca de 1,6 hora de indisponibilidade por ano.</p></div>
+        <div class="card" data-rv style="--d:240ms"><span class="card__ico"><svg><use href="#i-route"/></svg></span><span class="card__t">Roteamento duplo</span><p class="card__d">Caminhos independentes: um sai para manutenção enquanto o outro alimenta a carga.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" id="simulador">
+    <div class="wrap">
+      <div class="sec-head sec-head--split" data-rv>
+        <div class="stack"><span class="kicker">Simulador</span><h2 class="h2">Veja o que acontece quando algo sai de operação</h2></div>
+        <p class="lead">Escolha o nível do data center e um cenário. O diagrama mostra por onde a energia passa e se a carga de TI continua ligada.</p>
+      </div>
+      <div class="sim" id="sim" data-rv>
+        <div class="sim__stage">
+          <div class="sim__controls">
+            <div><span class="seg__label">Nível</span><div class="seg" role="group" aria-label="Nível do data center"><button type="button" data-tier="1" aria-pressed="false">Tier I</button><button type="button" data-tier="2" aria-pressed="false">Tier II</button><button type="button" data-tier="3" aria-pressed="true">Tier III</button></div></div>
+            <div><span class="seg__label">Cenário</span><div class="seg" role="group" aria-label="Cenário"><button type="button" data-scn="normal" aria-pressed="true">Normal</button><button type="button" data-scn="manut" aria-pressed="false">Manutenção</button><button type="button" data-scn="falha" aria-pressed="false">Falha de UPS</button></div></div>
+          </div>
+          <div class="sim__svgwrap">
+            <svg viewBox="0 0 720 330" role="img" aria-label="Diagrama de distribuição de energia do data center">
+              <g>
+                <path class="sim-seg" data-seg="sA_u1" d="M120 92 H150 V60 H190"/>
+                <path class="sim-seg" data-seg="sA_u2" d="M150 92 V124 H190"/>
+                <path class="sim-seg" data-seg="u1_pA" d="M300 60 H330 V92 H370"/>
+                <path class="sim-seg" data-seg="u2_pA" d="M300 124 H330 V92"/>
+                <path class="sim-seg" data-seg="pA_L" d="M480 92 H520 V140 H560"/>
+                <path class="sim-seg" data-seg="sB_uB" d="M120 250 H190"/>
+                <path class="sim-seg" data-seg="uB_pB" d="M300 250 H370"/>
+                <path class="sim-seg" data-seg="pB_L" d="M480 250 H520 V200 H560"/>
+              </g>
+              <g class="sim-node" data-node="srcA"><rect x="20" y="70" width="100" height="44" rx="9"/><text x="70" y="90" text-anchor="middle">ENERGIA A</text><text class="sub" x="70" y="104" text-anchor="middle">entrada</text></g>
+              <g class="sim-node" data-node="upsA1"><rect x="190" y="40" width="110" height="40" rx="9"/><text x="245" y="58" text-anchor="middle">UPS A1</text><text class="sub" x="245" y="71" text-anchor="middle" data-lbl="upsA1">ativo</text></g>
+              <g class="sim-node" data-node="upsA2"><rect x="190" y="104" width="110" height="40" rx="9"/><text x="245" y="122" text-anchor="middle">UPS A2</text><text class="sub" x="245" y="135" text-anchor="middle" data-lbl="upsA2">reserva +1</text></g>
+              <g class="sim-node" data-node="pduA"><rect x="370" y="70" width="110" height="44" rx="9"/><text x="425" y="90" text-anchor="middle">QUADRO A</text><text class="sub" x="425" y="104" text-anchor="middle" data-lbl="pduA">distribuição</text></g>
+              <g class="sim-node" data-node="srcB"><rect x="20" y="228" width="100" height="44" rx="9"/><text x="70" y="248" text-anchor="middle">ENERGIA B</text><text class="sub" x="70" y="262" text-anchor="middle">rota independente</text></g>
+              <g class="sim-node" data-node="upsB"><rect x="190" y="230" width="110" height="40" rx="9"/><text x="245" y="248" text-anchor="middle">UPS B</text><text class="sub" x="245" y="261" text-anchor="middle">caminho B</text></g>
+              <g class="sim-node" data-node="pduB"><rect x="370" y="228" width="110" height="44" rx="9"/><text x="425" y="248" text-anchor="middle">QUADRO B</text><text class="sub" x="425" y="262" text-anchor="middle">distribuição</text></g>
+              <g class="sim-node sim-load is-up" data-node="load"><rect x="560" y="112" width="140" height="116" rx="12"/><text x="630" y="152" text-anchor="middle" style="font-size:13px">CARGA DE TI</text><text class="sub" x="630" y="170" text-anchor="middle">racks dos clientes</text><text x="630" y="198" text-anchor="middle" id="simLoadTxt" style="font-size:13px">ONLINE</text></g>
+            </svg>
+          </div>
+        </div>
+        <aside class="sim__panel" aria-live="polite">
+          <div class="sim__status up" id="simStatus"><i></i><span id="simStatusTxt">CARGA ONLINE</span></div>
+          <p class="sim__msg" id="simMsg">Operação normal. O caminho A alimenta os racks e o caminho B fica pronto para assumir.</p>
+          <div class="sim__kv">
+            <div><span>Caminhos</span><b id="simPaths">2 independentes</b></div>
+            <div><span>Redundância</span><b id="simRed">N+1</b></div>
+            <div><span>Parada no cenário</span><b id="simDown">Nenhuma</b></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white" id="comparativo">
+    <div class="wrap">
+      <div class="sec-head sec-head--split" data-rv>
+        <div class="stack"><span class="kicker">Comparativo</span><h2 class="h2">Por que o Tier III faz a diferença</h2></div>
+        <p class="lead">O que muda para a sua operação ao sair de uma infraestrutura Tier I ou Tier II para o Tier III da PARKS.</p>
+      </div>
+      <div class="tbl-wrap" data-rv>
+        <table class="tbl">
+          <thead><tr><th scope="col"></th><th scope="col">Tier I</th><th scope="col">Tier II</th><th scope="col" class="col-hl">Tier III · PARKS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Disponibilidade</th><td>99,671%</td><td>99,741%</td><td class="col-hl"><b>99,982%</b></td></tr>
+            <tr><th scope="row">Parada máxima por ano</th><td>28,8 h</td><td>22 h</td><td class="col-hl"><b>1,6 h</b></td></tr>
+            <tr><th scope="row">Componentes redundantes</th><td class="no">Não</td><td class="yes">N+1</td><td class="col-hl yes">N+1</td></tr>
+            <tr><th scope="row">Caminhos de distribuição</th><td>1</td><td>1</td><td class="col-hl"><b>2 (ativo e alternativo)</b></td></tr>
+            <tr><th scope="row">Manutenção sem desligar</th><td class="no">Não</td><td class="no">Não</td><td class="col-hl yes">Sim</td></tr>
+            <tr><th scope="row">Tolerância a falhas</th><td class="no">Não</td><td class="part">Parcial</td><td class="col-hl yes">Componentes reserva N+1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="wrap tier">
+      <div class="avail is-idle" data-rv data-bars>
+        <div class="avail__head"><span class="avail__title">Horas de parada por ano</span><span class="avail__note">Máximo de referência</span></div>
+        <div class="avail__rows">
+          <div class="avail__row"><b>Tier I</b><span class="avail__track"><i class="avail__bar" style="--w:100%"></i></span><span class="avail__val">28,8 h</span></div>
+          <div class="avail__row"><b>Tier II</b><span class="avail__track"><i class="avail__bar" style="--w:76.4%"></i></span><span class="avail__val">22,0 h</span></div>
+          <div class="avail__row avail__row--hl"><b>Tier III</b><span class="avail__track"><i class="avail__bar" style="--w:5.6%"></i></span><span class="avail__val">1,6 h</span></div>
+        </div>
+        <div class="avail__foot">
+          <div><b class="tnum">−94%</b><span>de parada em relação ao Tier I</span></div>
+          <div><b class="tnum">1,6 h</b><span>teto anual de referência</span></div>
+          <div><b>0</b><span>desligamentos para manutenção</span></div>
+        </div>
+      </div>
+      <div class="stack--lg" data-rv style="--d:120ms">
+        <span class="kicker">Para o seu negócio</span>
+        <h2 class="h2">Menos risco, mais previsibilidade</h2>
+        <ul class="specs">
+          <li><svg><use href="#i-check"/></svg><span><b>Sem janelas de desligamento</b>: manutenções do data center não param seus sistemas.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Padrão reconhecido</b> por auditorias, clientes e seguradoras.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Redução de risco operacional</b> com redundância em energia, refrigeração e distribuição.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white">
+    <div class="wrap">
+      <div class="sec-head" data-rv><span class="kicker">Perguntas técnicas</span><h2 class="h2">Dúvidas frequentes sobre Tier III</h2></div>
+      <div class="faq" data-rv>
+        <details open><summary>O que é manutenção concorrente? <i></i></summary><div class="faq__a">É a capacidade de retirar de operação qualquer componente ou caminho de distribuição para manutenção planejada sem afetar a carga de TI. No Tier III isso é possível porque existe um caminho alternativo e unidades reserva em cada sistema crítico.</div></details>
+        <details><summary>O que significa N+1? <i></i></summary><div class="faq__a">N é a quantidade de equipamentos necessária para sustentar a carga. N+1 indica que existe pelo menos uma unidade adicional de reserva. Se um gerador, nobreak ou equipamento de climatização falhar ou entrar em manutenção, a reserva assume.</div></details>
+        <details><summary>Por que o Tier III é indicado para operações críticas? <i></i></summary><div class="faq__a">Porque elimina as janelas de desligamento: com um caminho ativo, outro alternativo e unidades reserva N+1, energia e refrigeração podem passar por manutenção sem tirar seus sistemas do ar. É o nível que oferece o melhor equilíbrio entre disponibilidade e custo para ERPs, bancos de dados, sistemas financeiros e serviços digitais que não podem parar.</div></details>
+        <details><summary>Quanto tempo de parada um Tier III admite? <i></i></summary><div class="faq__a">A referência de mercado para o Tier III é 99,982% de disponibilidade ao ano, o que equivale a no máximo cerca de 1,6 hora de indisponibilidade anual.</div></details>
+        <details><summary>Qual é o status do PARKS Data Centers em relação ao padrão? <i></i></summary><div class="faq__a">O data center de Cachoeirinha foi planejado segundo os requisitos de disponibilidade Tier III do Uptime Institute, com arquitetura modular, redundância N+1 e roteamento duplo. Fale com o time comercial para receber a documentação técnica do projeto.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--navy">
+    <div class="wrap cta" style="grid-template-columns:minmax(0,1.2fr) auto">
+      <div class="stack" data-rv><span class="kicker">Tier III no Sul do Brasil</span><h2 class="h2">Leve sua operação crítica para um ambiente Tier III</h2></div>
+      <div class="btns" data-rv><a class="btn btn--light" href="#contato">Agendar diagnóstico <svg><use href="#i-arrow"/></svg></a><a class="btn btn--outline" href="#colocation">Ver Colocation</a></div>
+    </div>
+  </section>
+</section>

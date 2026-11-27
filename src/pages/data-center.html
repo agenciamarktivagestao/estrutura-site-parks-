@@ -1,0 +1,218 @@
+<section class="page" data-route="data-center" data-title="Data center Tier III em Cachoeirinha (RS) · Infraestrutura · PARKS" data-desc="Conheça o projeto do PARKS Data Center: 2 edifícios independentes, 8 data halls, 386 racks, 5 MW e redundância N+1, projetado para o padrão Tier III. Inauguração prevista para o fim de 2026." hidden>
+  <div class="phero">
+    <div class="phero__img"><img loading="lazy" src="img/proj-fachada-ampla.webp" alt="Projeto do data center PARKS em Cachoeirinha, vista da fachada" width="1600" height="900"></div>
+    <div class="wrap phero__inner">
+      <nav class="crumbs" aria-label="Trilha"><a href="#inicio">Início</a><svg><use href="#i-chev-r"/></svg><span>Data Center</span></nav>
+      <h1 class="h1">Infraestrutura projetada para não parar</h1>
+      <p class="lead">Dois edifícios independentes, 8 data halls, 386 racks e 5 MW de energia com redundância N+1, projetados para o padrão Tier III do Uptime Institute.</p>
+      <div class="chips"><span class="chip"><svg><use href="#i-check"/></svg>Tier III</span><span class="chip"><svg><use href="#i-check"/></svg>99,982% de disponibilidade</span><span class="chip"><svg><use href="#i-check"/></svg>Cachoeirinha · RS</span></div>
+    </div>
+  </div>
+
+  <nav class="subnav" aria-label="Seções da página">
+    <div class="wrap">
+      <button type="button" data-goto="ficha">Ficha técnica</button>
+      <button type="button" data-goto="projeto">O projeto</button>
+      <button type="button" data-goto="corredor">Data hall</button>
+      <button type="button" data-goto="energia">Energia</button>
+      <button type="button" data-goto="seguranca">Segurança</button>
+      <button type="button" data-goto="localizacao">Localização</button>
+      <button type="button" data-goto="empreendimento">Empreendimento</button>
+    </div>
+  </nav>
+
+  <section class="band band--white" id="ficha">
+    <div class="wrap">
+      <div class="sec-head sec-head--split" data-rv>
+        <div class="stack"><span class="kicker">Ficha técnica</span><h2 class="h2">Os números do data center</h2></div>
+        <p class="lead">Capacidade planejada para o projeto completo, com expansão modular por etapas.</p>
+      </div>
+      <div class="sheet" data-rv>
+        <div class="sheet__grid">
+          <div class="sheet__cell"><span class="sheet__k">Classificação</span><span class="sheet__v">Tier III</span><span class="sheet__d">Padrão Uptime Institute, alinhado à ANSI/TIA-942</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Disponibilidade</span><span class="sheet__v tnum">99,982%</span><span class="sheet__d">No máximo 1,6 hora de parada por ano</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Energia</span><span class="sheet__v tnum">5 MW <small>total</small></span><span class="sheet__d">3,3 MW de capacidade de TI</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Edifícios</span><span class="sheet__v tnum">2 <small>independentes</small></span><span class="sheet__d">Risco dividido entre estruturas separadas</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Data halls</span><span class="sheet__v tnum">8</span><span class="sheet__d">Salas modulares, entregues por etapas</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Racks</span><span class="sheet__v tnum">386</span><span class="sheet__d">De alta densidade, prontos para nuvem e IA</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Redundância</span><span class="sheet__v">N+1</span><span class="sheet__d">Em energia e refrigeração</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Distribuição</span><span class="sheet__v">Roteamento duplo</span><span class="sheet__d">Caminhos independentes até a carga de TI</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Manutenção</span><span class="sheet__v">Concorrente</span><span class="sheet__d">Sem desligar os equipamentos dos clientes</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Segurança</span><span class="sheet__v">24×7</span><span class="sheet__d">Perímetro monitorado e autenticação em camadas</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Suporte</span><span class="sheet__v">24×7×365</span><span class="sheet__d">Presencial e em português</span></div>
+          <div class="sheet__cell"><span class="sheet__k">Localização</span><span class="sheet__v">Cachoeirinha <small>RS</small></span><span class="sheet__d">Região Metropolitana de Porto Alegre</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O PROJETO: percurso em vídeo por etapas -->
+  <section class="band band--deep" id="projeto">
+    <div class="wrap">
+      <div class="sec-head sec-head--split" data-rv>
+        <div class="stack"><span class="kicker">O projeto arquitetônico</span><h2 class="h2">Percorra o data center por etapas</h2></div>
+        <p class="lead">Av. Cruzeiro, 530, Distrito Industrial de Cachoeirinha. Escolha uma etapa para ir direto a ela no vídeo do projeto.</p>
+      </div>
+      <div class="tour" id="tour" data-rv>
+        <div class="tour__player">
+          <video id="tourVideo" data-src="video/projeto-tour.mp4" muted playsinline preload="none" poster="img/poster-tour.webp" aria-label="Vídeo do projeto arquitetônico do data center"></video>
+          <button class="tour__play" type="button" id="tourPlay" aria-label="Reproduzir o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></button>
+          <div class="tour__bar" aria-hidden="true"><i id="tourBar"></i></div>
+        </div>
+        <ol class="tour__steps" id="tourSteps">
+          <li><button type="button" data-t="1"><span class="tour__n">01</span><span><b>Chegada e fachada</b><small>O edifício principal com a identidade PARKS</small></span></button></li>
+          <li><button type="button" data-t="10"><span class="tour__n">02</span><span><b>Circulação e estacionamento</b><small>Acessos internos e vagas para visitantes</small></span></button></li>
+          <li><button type="button" data-t="16"><span class="tour__n">03</span><span><b>Entrada principal</b><small>Marquise, totem e recepção</small></span></button></li>
+          <li><button type="button" data-t="34"><span class="tour__n">04</span><span><b>Portaria</b><small>Primeiro ponto de controle do complexo</small></span></button></li>
+          <li><button type="button" data-t="41"><span class="tour__n">05</span><span><b>Controle de acesso e área técnica</b><small>Cancelas e área técnica externa</small></span></button></li>
+          <li><button type="button" data-t="59"><span class="tour__n">06</span><span><b>O complexo à noite</b><small>Iluminação prevista para a operação 24 horas</small></span></button></li>
+        </ol>
+      </div>
+      <div class="thumbs" style="margin-top:20px">
+        <figure class="thumb" data-rv><img src="img/proj-portaria-noite.webp" alt="Portaria iluminada à noite" loading="lazy" decoding="async" width="1600" height="900"><span>Portaria à noite</span></figure>
+        <figure class="thumb" data-rv style="--d:80ms"><img src="img/proj-recepcao.webp" alt="Fachada da recepção com marquise" loading="lazy" decoding="async" width="1600" height="900"><span>Recepção</span></figure>
+        <figure class="thumb" data-rv style="--d:160ms"><img src="img/proj-area-tecnica.webp" alt="Área técnica externa com equipamentos, vista do alto" loading="lazy" decoding="async" width="1600" height="900"><span>Área técnica externa</span></figure>
+        <figure class="thumb" data-rv style="--d:240ms"><img src="img/proj-anexo.webp" alt="Edifício anexo com paisagismo" loading="lazy" decoding="async" width="1600" height="900"><span>Edifício anexo</span></figure>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:13px;color:#8f9bbd">Imagens e vídeo do projeto arquitetônico: DCR Arquitetura e Interiores. Sujeitos a ajustes até a entrega.</p>
+    </div>
+  </section>
+
+  <!-- PERCURSO REAL PELO CORREDOR -->
+  <section class="walk" id="corredor" aria-label="Percurso por um corredor de data center">
+    <div class="walk__stick">
+      <video id="walkVideo" data-src="video/corredor.mp4" data-src-m="video/corredor-m.mp4" muted playsinline preload="none" poster="img/poster-corredor.webp" aria-hidden="true"></video>
+      <div class="walk__title"><div class="wrap stack"><span class="kicker on-dark" style="color:#8fc6ef">Percurso pelo data hall</span><h2 class="h2">Role a página para avançar pelo corredor</h2><span class="vband__note">Imagem ilustrativa de data hall</span></div></div>
+      <div class="callout callout--r" style="top:32%" data-at="0.12"><div class="callout__k">Densidade</div><div class="callout__t">Racks de alta densidade</div><p class="callout__d">386 racks preparados para processamento intensivo, nuvem e IA.</p></div>
+      <div class="callout callout--l" style="top:48%" data-at="0.34"><div class="callout__k">Redundância</div><div class="callout__t">N+1 em energia e refrigeração</div><p class="callout__d">Cada sistema crítico contará com equipamento reserva.</p></div>
+      <div class="callout callout--r" style="top:56%" data-at="0.56"><div class="callout__k">Distribuição</div><div class="callout__t">Roteamento duplo</div><p class="callout__d">Caminhos independentes de energia até cada rack.</p></div>
+      <div class="callout callout--l" style="top:36%" data-at="0.76"><div class="callout__k">Operação</div><div class="callout__t">Monitoramento previsto 24×7×365</div><p class="callout__d">Equipe técnica e acesso controlado por camadas.</p></div>
+      <div class="walk__prog" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ENERGIA -->
+  <section class="band band--white" id="energia">
+    <div class="wrap split">
+      <div class="stack--lg" data-rv>
+        <span class="kicker">Energia e refrigeração</span>
+        <h2 class="h2">Sempre um equipamento a mais do que o necessário</h2>
+        <p class="lead">N+1 significa que cada sistema crítico tem pelo menos uma unidade reserva. Se um gerador, nobreak ou equipamento de climatização sai de operação, a reserva assume e a carga de TI continua ligada.</p>
+        <ul class="specs">
+          <li><svg><use href="#i-check"/></svg><span><b>5 MW</b> de energia total, com 3,3 MW dedicados à TI</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Duas rotas de energia</b> independentes até os racks</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Refrigeração redundante</b> para manter os data halls estáveis</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Manutenção concorrente</b>: troca de componentes sem desligar a operação</span></li>
+        </ul>
+      </div>
+      <div class="np1" data-rv style="--d:120ms">
+        <svg viewBox="0 0 520 330" role="img" aria-label="Diagrama de redundância N+1 com dois caminhos de energia até o rack">
+          <g font-family="Manrope, sans-serif" font-size="11.5" font-weight="700" fill="#17213f">
+            <rect x="14" y="40" width="96" height="44" rx="8" fill="#f4f6fa" stroke="#2bb673" stroke-width="1.5"/><text x="62" y="60" text-anchor="middle">ENERGIA A</text><text x="62" y="74" text-anchor="middle" font-size="9.5" font-weight="400" fill="#66728c">entrada principal</text>
+            <rect x="14" y="246" width="96" height="44" rx="8" fill="#f4f6fa" stroke="#0475bc" stroke-width="1.5"/><text x="62" y="266" text-anchor="middle">ENERGIA B</text><text x="62" y="280" text-anchor="middle" font-size="9.5" font-weight="400" fill="#66728c">rota independente</text>
+            <rect x="166" y="16" width="86" height="36" rx="8" fill="#f4f6fa" stroke="#b8c2d6" stroke-width="1.5"/><text x="209" y="38" text-anchor="middle">UPS 1</text>
+            <rect x="166" y="70" width="86" height="36" rx="8" fill="#f4f6fa" stroke="#b8c2d6" stroke-width="1.5"/><text x="209" y="92" text-anchor="middle">UPS 2</text>
+            <rect x="166" y="124" width="86" height="36" rx="8" fill="#e8f7ef" stroke="#2bb673" stroke-width="1.5" stroke-dasharray="5 4"/><text x="209" y="146" text-anchor="middle" fill="#13824f">+1 RESERVA</text>
+            <rect x="166" y="230" width="86" height="36" rx="8" fill="#f4f6fa" stroke="#b8c2d6" stroke-width="1.5"/><text x="209" y="252" text-anchor="middle">UPS B</text>
+            <rect x="300" y="74" width="80" height="40" rx="8" fill="#f4f6fa" stroke="#b8c2d6" stroke-width="1.5"/><text x="340" y="98" text-anchor="middle">QUADRO A</text>
+            <rect x="300" y="226" width="80" height="40" rx="8" fill="#f4f6fa" stroke="#b8c2d6" stroke-width="1.5"/><text x="340" y="250" text-anchor="middle">QUADRO B</text>
+            <rect x="420" y="118" width="86" height="104" rx="10" fill="#e8f7ef" stroke="#2bb673" stroke-width="1.5"/><text x="463" y="164" text-anchor="middle">RACK</text><text x="463" y="182" text-anchor="middle" font-size="10" fill="#13824f">ONLINE</text>
+          </g>
+          <g fill="none" stroke-width="2.6">
+            <path class="flow" d="M110 62 H138 V34 H166 M138 62 V88 H166 M138 88 V142 H166" stroke="#2bb673"/>
+            <path class="flow" d="M252 34 H276 V94 H300 M252 88 H300 M252 142 H276 V100" stroke="#2bb673"/>
+            <path class="flow" d="M380 94 H400 V150 H420" stroke="#2bb673"/>
+            <path class="flow flow--slow" d="M110 268 H138 V248 H166 M252 248 H300 M380 246 H400 V190 H420" stroke="#0475bc"/>
+          </g>
+        </svg>
+        <div class="np1__legend"><span><i style="background:#2bb673"></i>Caminho A ativo</span><span><i style="background:#0475bc"></i>Caminho B independente</span><span><i style="border:1.5px dashed #2bb673;height:10px"></i>Unidade reserva (+1)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="wrap split split--rev">
+      <div class="media" data-rv><img src="img/refrigeracao.webp" alt="Unidades de refrigeração industrial" loading="lazy" decoding="async" width="1200" height="800"><span class="media__cap">Refrigeração · N+1</span></div>
+      <div class="stack--lg" data-rv style="--d:120ms">
+        <span class="kicker">Alta densidade</span>
+        <h2 class="h2">Pronto para nuvem, IA e cargas intensivas</h2>
+        <p class="lead">Racks de alta densidade e arquitetura modular permitem crescer por etapas, sem obras na sala do cliente e sem risco para quem já está em operação.</p>
+        <div class="chips"><span class="chip"><svg><use href="#i-check"/></svg>Processamento</span><span class="chip"><svg><use href="#i-check"/></svg>Armazenamento</span><span class="chip"><svg><use href="#i-check"/></svg>Nuvem</span><span class="chip"><svg><use href="#i-check"/></svg>Inteligência artificial</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGURANÇA -->
+  <section class="band band--white" id="seguranca">
+    <div class="wrap split">
+      <div class="stack--lg" data-rv>
+        <span class="kicker">Segurança física</span>
+        <h2 class="h2">Camada sobre camada até o seu rack</h2>
+        <p class="lead">O projeto prevê perímetro monitorado 24×7, múltiplas camadas de autenticação e vigilância contínua. Cada nível de acesso será controlado e registrado.</p>
+        <div class="levels">
+          <div class="level"><b><svg width="24" height="24"><use href="#i-eye"/></svg></b><span><b>Perímetro</b>: monitoramento 24×7 de todo o complexo</span></div>
+          <div class="level"><b><svg width="24" height="24"><use href="#i-building"/></svg></b><span><b>Edifício</b>: acesso autenticado e registrado</span></div>
+          <div class="level"><b><svg width="24" height="24"><use href="#i-lock"/></svg></b><span><b>Data hall</b>: somente pessoas autorizadas chegam aos racks</span></div>
+        </div>
+      </div>
+      <div class="media" data-rv style="--d:120ms"><img src="img/seguranca.webp" alt="Câmeras de vigilância" loading="lazy" decoding="async" width="1200" height="800"><span class="media__cap">Vigilância 24×7</span></div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="band band--paper" id="localizacao">
+    <div class="wrap geo">
+      <div class="brmap is-pre" data-map data-start="sul" data-rv>
+        <div class="brmap__ctrl" role="group" aria-label="Zoom do mapa"><button type="button" data-zoom="br" aria-pressed="false">Brasil</button><button type="button" data-zoom="sul" aria-pressed="true">Região Sul</button></div>
+        <div class="js-map" role="img" aria-label="Mapa da Região Sul do Brasil com Paraná, Santa Catarina e Rio Grande do Sul e o data center em Cachoeirinha (RS)"></div>
+        <div class="map-legend"><span><i style="background:#0475bc"></i>Paraná</span><span><i style="background:#2bb673"></i>Santa Catarina</span><span><i style="background:#2e3a79"></i>Rio Grande do Sul</span><span><i style="background:#f9ed2a;border-radius:50%"></i>PARKS Data Centers</span></div>
+      </div>
+      <div class="stack--lg" data-rv style="--d:120ms">
+        <span class="kicker">Localização</span>
+        <h2 class="h2">Av. Cruzeiro, 530 · Cachoeirinha, RS</h2>
+        <p class="lead">Na Região Metropolitana de Porto Alegre, perto das matrizes das empresas do Sul. Sua equipe chega ao data center em pouco tempo e seus dados ficam perto da sua operação.</p>
+        <ul class="specs">
+          <li><svg><use href="#i-check"/></svg><span>Atende <b>Paraná, Santa Catarina e Rio Grande do Sul</b></span></li>
+          <li><svg><use href="#i-check"/></svg><span>Dados no Brasil, sob a LGPD, com baixa latência</span></li>
+          <li><svg><use href="#i-check"/></svg><span>Espaços de coworking previstos para clientes e parceiros no complexo</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPREENDIMENTO (investimento) -->
+  <section class="band band--navy" id="empreendimento">
+    <div class="wrap">
+      <div class="sec-head sec-head--split" data-rv>
+        <div class="stack"><span class="kicker">O empreendimento</span><h2 class="h2">Um marco para o Rio Grande do Sul</h2></div>
+        <p class="lead">Um investimento de R$ 500 milhões em infraestrutura digital na Região Metropolitana de Porto Alegre, com cerca de 150 empregos diretos.</p>
+      </div>
+      <div class="facts" data-rv>
+        <div class="fact"><b class="tnum">R$ <span data-count="500">500</span> mi</b><span>de investimento</span></div>
+        <div class="fact"><b class="tnum">~<span data-count="150">150</span></b><span>empregos diretos</span></div>
+        <div class="fact"><b class="tnum"><span data-count="70">70</span>%</b><span>da primeira fase concluída</span></div>
+        <div class="fact"><b>Fim de 2026</b><span>inauguração prevista</span></div>
+      </div>
+      <div class="split" style="margin-top:clamp(40px,5vw,64px);align-items:start">
+        <div class="stack" data-rv>
+          <span class="h3" style="color:#fff">Andamento da obra</span>
+          <div class="meter is-idle" data-bars style="--v:70%"><i></i></div>
+          <p>A primeira fase está 70% concluída, com estreia prevista para o fim de 2026. A implantação da infraestrutura é da Clemar.</p>
+        </div>
+        <div class="phases" data-rv style="--d:120ms">
+          <div class="phase done"><i></i><b>Projeto e planejamento</b><span>Concluído</span></div>
+          <div class="phase now"><i></i><b>Construção da fase 1</b><span>70%</span></div>
+          <div class="phase"><i></i><b>Inauguração</b><span>Fim de 2026</span></div>
+          <div class="phase"><i></i><b>Expansão até 8 data halls</b><span>Por etapas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white">
+    <div class="wrap cta" style="grid-template-columns:minmax(0,1.2fr) auto">
+      <div class="stack" data-rv><span class="kicker">Visita técnica</span><h2 class="h2">Quer conhecer o projeto de perto?</h2><p class="lead">Agende uma conversa com o time da Parks e receba a apresentação técnica completa.</p></div>
+      <div class="btns" data-rv><a class="btn btn--primary" href="#contato">Falar com especialista <svg><use href="#i-arrow"/></svg></a><a class="btn btn--outline" href="#tier-iii">Entender o Tier III</a></div>
+    </div>
+  </section>
+</section>
