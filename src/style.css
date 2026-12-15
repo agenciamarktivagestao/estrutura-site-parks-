@@ -1181,3 +1181,13 @@ html.is-intro, html.is-intro body { overflow: hidden; }
 }
 .fs-host button[type="submit"]:hover, .fs-host input[type="submit"]:hover, .fs-host button.fs-submit:hover { background: var(--blue-dark); }
 .fs-host .fs-webform-loader { min-height: 120px; }
+
+/* layout do formulário do Freshsales: duas colunas como no desenho anterior */
+.fs-host form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; align-items: start; }
+.fs-host form > * { min-width: 0; }
+.fs-host textarea, .fs-host button[type="submit"], .fs-host input[type="submit"], .fs-host button.fs-submit { grid-column: 1 / -1; }
+.fs-host button[type="submit"], .fs-host input[type="submit"], .fs-host button.fs-submit { justify-self: end; width: auto; }
+@media (max-width: 720px) {
+  .fs-host form { grid-template-columns: 1fr; }
+  .fs-host button[type="submit"], .fs-host input[type="submit"], .fs-host button.fs-submit { justify-self: stretch; width: 100%; }
+}
