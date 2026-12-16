@@ -5,12 +5,13 @@
 dist/index.html   site completo, pronto para hospedar (Netlify ou qualquer servidor estático)
 dist/artifact.html mesma página sem <head>, usada só para a prévia no Claude
 dist/img, dist/video, netlify.toml, _headers  copiados de public/
+dist/robots.txt, dist/sitemap.xml  gerados aqui, com o SITE_URL
 """
-import pathlib, re, shutil
+import datetime, pathlib, re, shutil
 
-# Endereço público do site: usado nas tags de compartilhamento (WhatsApp, LinkedIn etc.).
-# Trocar quando o domínio definitivo estiver no ar.
-SITE_URL = "https://parksdatacenters.netlify.app"
+# Endereço oficial do site: usado no canonical, nas tags de compartilhamento (WhatsApp, LinkedIn etc.),
+# nos dados estruturados, no robots.txt e no sitemap.xml. Cópias em outros endereços apontam para ele.
+SITE_URL = "https://www.parksdatacenters.com.br"
 
 root = pathlib.Path(__file__).parent
 src, public, dist = root / "src", root / "public", root / "dist"
@@ -38,18 +39,21 @@ artifact = shell.replace("<!--STYLE-->", style).replace("<!--PAGES-->", pages).r
 
 # Site completo: tudo o que está antes de <!--STYLE--> em shell.html vai para o <head>
 head, body = shell.split("<!--STYLE-->", 1)
-head = re.sub(r'<meta name="claude:[^>]*>\n?', "", head)
+head = re.sub(r'<meta name="claude:[^>]*>\n?', "", head).replace("%SITE_URL%", SITE_URL)
 desc = re.search(r'<meta name="description" content="([^"]*)"', head).group(1)
 title = re.search(r'data-title="([^"]*)"', pages).group(1)  # título da página inicial
 social = (
     '<link rel="icon" type="image/png" href="img/favicon.png">\n'
+    '<meta name="robots" content="index, follow, max-image-preview:large">\n'
     '<link rel="canonical" href="' + SITE_URL + '/">\n'
     '<meta property="og:type" content="website">\n'
     '<meta property="og:locale" content="pt_BR">\n'
-    '<meta property="og:site_name" content="PARKS Data Centers">\n'
+    '<meta property="og:site_name" content="PARKS DATA CENTERS">\n'
     '<meta property="og:title" content="' + title + '">\n'
     '<meta property="og:description" content="' + desc + '">\n'
     '<meta property="og:image" content="' + SITE_URL + '/img/og.jpg">\n'
+    '<meta property="og:image:width" content="1200">\n'
+    '<meta property="og:image:height" content="630">\n'
     '<meta property="og:url" content="' + SITE_URL + '/">\n'
     '<meta name="twitter:card" content="summary_large_image">\n'
 )
@@ -63,3 +67,12 @@ full = ('<!doctype html>\n<html lang="pt-BR">\n<head>\n' + base + head.strip() +
         + "\n</head>\n<body>\n" + body.strip() + "\n</body>\n</html>\n")
 (dist / "index.html").write_text(full, encoding="utf-8")
 print("dist/index.html", len(full) // 1024, "KB")
+
+# Mecanismos de busca: robots.txt libera tudo e indica o sitemap; o sitemap lista o endereço oficial.
+hoje = datetime.date.today().isoformat()
+(dist / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n", encoding="utf-8")
+(dist / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    "  <url><loc>" + SITE_URL + "/</loc><lastmod>" + hoje + "</lastmod></url>\n"
+    "</urlset>\n", encoding="utf-8")
