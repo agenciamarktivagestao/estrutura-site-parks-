@@ -8,13 +8,15 @@ const SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);
 const isMobile = () => window.innerWidth <= 720;
 const IO = "IntersectionObserver" in window;
 
-const ROUTES = ["inicio", "data-center", "tier-iii", "colocation", "parks-cloud", "protecao", "sobre", "parceiros", "contato"];
+const ROUTES = ["inicio", "data-center", "disponibilidade", "colocation", "parks-cloud", "protecao", "sobre", "parceiros", "contato"];
 const pageInits = {}, pageEnters = {}, inited = new Set();
 let current = null, pending = null;
 
 function routeFromHash() {
   const h = decodeURIComponent(location.hash.replace(/^#/, ""));
   if (!h) return "inicio";
+  /* endereço antigo da página (#tier-iii) continua abrindo a página nova */
+  if (h === "tier-iii") { history.replaceState(null, "", "#disponibilidade"); return "disponibilidade"; }
   return ROUTES.includes(h) ? h : null;
 }
 function headerOffset() {
@@ -28,18 +30,19 @@ function scrollToId(id, smooth = true) {
   const y = el.getBoundingClientRect().top + window.scrollY - headerOffset();
   window.scrollTo({ top: Math.max(0, y), behavior: smooth && !RM ? "smooth" : "auto" });
 }
-function applyPending() {
+function applyPending(smooth = true) {
   if (!pending) return;
-  const { section, tab } = pending; pending = null;
+  const { tab } = pending; let { section } = pending; pending = null;
   if (tab && window.__setProtTab) window.__setProtTab(tab);
-  if (section) requestAnimationFrame(() => scrollToId(section, true));
+  if (tab && !section) section = "servicos"; // leva direto à aba escolhida no menu
+  if (section) requestAnimationFrame(() => scrollToId(section, smooth));
 }
 
 function swapTo(route) {
   $$(".page").forEach((p) => { p.hidden = p.dataset.route !== route; });
   current = route;
   const page = $(`.page[data-route="${route}"]`);
-  document.title = page.dataset.title || "PARKS Data Centers";
+  document.title = page.dataset.title || "PARKS DATA CENTERS";
   const desc = page.dataset.desc;
   if (desc) $$('meta[name="description"], meta[property="og:description"]').forEach((m) => m.setAttribute("content", desc));
   $$("[data-nav]").forEach((el) => el.classList.toggle("is-active", el.dataset.nav.split(" ").includes(route)));
@@ -50,7 +53,7 @@ function swapTo(route) {
   setupVideos(page);
   pageEnters[route] && pageEnters[route](page);
   window.dispatchEvent(new Event("scroll"));
-  applyPending();
+  applyPending(false); // vindo de outra página: já abre na seção, por trás da transição
 }
 
 let swapping = false, queued = null;
@@ -216,7 +219,7 @@ function setupForms() {
     bad.forEach((i) => i.classList.add("is-bad"));
     const msg = document.createElement("div");
     if (bad.length) { msg.className = "form__msg form__msg--err"; msg.textContent = "Preencha os campos obrigatórios (*) com um e-mail válido para continuar."; bad[0].focus(); }
-    else { msg.className = "form__msg form__msg--ok"; msg.textContent = "Dados conferidos. Este é um modelo: no site publicado, a solicitação vai para o time comercial da Parks. Por enquanto, use o e-mail ao lado."; }
+    else { msg.className = "form__msg form__msg--ok"; msg.textContent = "Dados conferidos. Este é um modelo: no site publicado, a solicitação vai para o time comercial da PARKS. Por enquanto, use o e-mail ao lado."; }
     f.prepend(msg);
   }));
   $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {

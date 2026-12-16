@@ -4,7 +4,7 @@
    Enquanto estiver vazio, o botão leva para a página de contato. */
 const WHATSAPP = {
   numero: "",
-  mensagem: "Olá! Vim pelo site da PARKS Data Centers e gostaria de falar com um consultor.",
+  mensagem: "Olá! Vim pelo site da PARKS DATA CENTERS e gostaria de falar com um consultor.",
 };
 
 function setupWhatsApp() {
@@ -197,14 +197,9 @@ function setupProgress() {
   upd();
 }
 
-/* formulário de contato: mostra data da visita quando o cliente quer visitar */
+/* formulário de contato: limpa o destaque de erro quando o campo é corrigido */
 function setupContactExtras() {
   $$("[data-demo-form]").forEach((f) => ["input", "change"].forEach((t) => f.addEventListener(t, (e) => e.target.classList && e.target.classList.remove("is-bad"))));
-  $$("[data-visit]").forEach((r) => r.addEventListener("change", () => {
-    const box = $("#visitWhen"); if (!box) return;
-    box.hidden = r.dataset.visit !== "1" || !r.checked;
-    if (!box.hidden) { const d = $("#cData"); if (d && !d.min) d.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10); }
-  }));
 }
 
-const ROUTE_LABEL = { "inicio": "INÍCIO", "data-center": "DATA CENTER", "tier-iii": "TIER III", "colocation": "COLOCATION", "parks-cloud": "PARKS CLOUD", "protecao": "PROTEÇÃO DE DADOS", "sobre": "SOBRE", "parceiros": "PARCEIROS", "contato": "CONTATO" };
+const ROUTE_LABEL = { "inicio": "INÍCIO", "data-center": "DATA CENTER", "disponibilidade": "DISPONIBILIDADE", "colocation": "COLOCATION", "parks-cloud": "PARKS CLOUD", "protecao": "PROTEÇÃO DE DADOS", "sobre": "SOBRE", "parceiros": "PARCEIROS", "contato": "CONTATO" };

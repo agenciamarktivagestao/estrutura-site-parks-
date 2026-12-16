@@ -1,9 +1,9 @@
 /* ===== Inicialização das páginas ===== */
-pageInits["inicio"] = (page) => { buildMaps(page); setupCompare(page); };
+pageInits["inicio"] = (page) => { buildMaps(page); setupCompare(page); setupPower(page); };
 
-pageInits["data-center"] = (page) => { buildMaps(page); setupTour(page); setupWalk(page); setupSubnav(page); };
+pageInits["data-center"] = (page) => { buildMaps(page); setupTour(page); setupWalk(page); setupSubnav(page); setupPower(page); };
 
-pageInits["tier-iii"] = (page) => setupTierSim(page);
+pageInits["disponibilidade"] = (page) => setupTierSim(page);
 
 pageInits["protecao"] = (page) => {
   const btns = $$("[data-tabbtn]", page);

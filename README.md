@@ -3,7 +3,7 @@
 Site estático, sem framework e sem dependências: HTML, CSS e JavaScript puros.
 Todas as páginas ficam num único `index.html`. A navegação é feita por âncora: `#data-center`, `#colocation` etc.
 
-Publicado hoje em https://parks-datacenters.netlify.app
+Publicado hoje em https://parksdatacenters.netlify.app
 
 ## Como rodar
 
@@ -30,7 +30,8 @@ src/
     tech.js         WhatsApp, relógio, efeitos de grade e circuito, diagrama de operação
     map.js          mapa do Sul e comparador de imagens
     mapdata.js      contorno dos estados do mapa
-    tier.js         simulador da página Tier III
+    tier.js         simulador da página Infraestrutura e disponibilidade
+    power.js        diagrama de energia animado da home
     pages.js        inicialização de cada página e partida do site (boot)
 public/             copiado como está para dist/: img/, video/, netlify.toml, _headers
 assets-src/         imagens originais em alta e arquivos que não estão em uso
