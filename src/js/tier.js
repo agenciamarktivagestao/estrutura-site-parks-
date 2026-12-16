@@ -1,4 +1,4 @@
-/* ===== Simulador Tier I · II · III ===== */
+/* ===== Simulador ilustrativo de topologias (página Infraestrutura e disponibilidade) ===== */
 function setupTierSim(root) {
   const sim = $("#sim", root);
   if (!sim) return;
@@ -75,9 +75,8 @@ function setupTierSim(root) {
     });
     const defaults = { upsA1: "ativo", upsA2: "reserva +1", pduA: "distribuição" };
     $$("[data-lbl]", sim).forEach((t) => { t.textContent = s.lbl[t.dataset.lbl] || defaults[t.dataset.lbl]; });
-    const load = $('[data-node="load"]', sim);
-    load.classList.toggle("is-up", s.up); load.classList.toggle("is-down", !s.up);
-    $("#simLoadTxt").textContent = s.up ? "ONLINE" : "OFFLINE";
+    $$('[data-node="load"]', sim).forEach((load) => { load.classList.toggle("is-up", s.up); load.classList.toggle("is-down", !s.up); });
+    $$("[data-load-txt]", sim).forEach((el) => (el.textContent = s.up ? "ONLINE" : "OFFLINE"));
     const st = $("#simStatus");
     st.className = "sim__status " + (s.up ? "up" : "down");
     $("#simStatusTxt").textContent = s.up ? "CARGA ONLINE" : "CARGA OFFLINE";
@@ -91,4 +90,22 @@ function setupTierSim(root) {
   $$("[data-tier]", sim).forEach((b) => b.addEventListener("click", () => { tier = +b.dataset.tier; render(); }));
   $$("[data-scn]", sim).forEach((b) => b.addEventListener("click", () => { scn = b.dataset.scn; render(); }));
   render();
+
+  // demonstração automática: percorre os cenários até a primeira interação
+  if (RM || !IO) return;
+  const order = ["normal", "manut", "falha"];
+  const tag = document.createElement("span");
+  tag.className = "sim__auto";
+  tag.textContent = "Demonstração automática · toque em um cenário para controlar";
+  $(".sim__stage", sim).appendChild(tag);
+  let demo = true, timer = 0;
+  const stop = () => { demo = false; clearInterval(timer); sim.classList.remove("is-demo"); };
+  sim.addEventListener("pointerdown", stop, { once: true });
+  sim.addEventListener("keydown", stop, { once: true });
+  new IntersectionObserver((ens) => ens.forEach((en) => {
+    clearInterval(timer);
+    if (!en.isIntersecting || !demo) return;
+    sim.classList.add("is-demo");
+    timer = setInterval(() => { if (!demo || document.hidden) return; scn = order[(order.indexOf(scn) + 1) % order.length]; render(); }, 3800);
+  }), { threshold: 0.35 }).observe(sim);
 }

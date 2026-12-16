@@ -28,13 +28,36 @@ function buildMaps(root) {
       const n = el("text", { x: s.c[0] + dx, y: s.c[1] + dy + 8.5, "text-anchor": "middle", class: "lbl-nm", "font-size": 5.6 }, sul); n.textContent = NAMES[s.s];
     });
     const [cx, cy] = pts.cachoeirinha;
-    const route = (to) => { const [x2, y2] = pts[to]; const mx = (cx + x2) / 2 + 22, my = (cy + y2) / 2; el("path", { d: `M${cx} ${cy} Q${mx} ${my} ${x2} ${y2}`, class: "map-route" }, sul); };
-    route("florianopolis"); route("curitiba");
-    [["curitiba", "Curitiba"], ["florianopolis", "Florianópolis"]].forEach(([k, name]) => {
-      const [x, y] = pts[k];
-      el("circle", { cx: x, cy: y, r: 2.1, fill: "#17213f", stroke: "#fff", "stroke-width": 0.8 }, sul);
-      const t = el("text", { x: x + 4, y: y + 2, class: "lbl-city", "font-size": 5.8, "stroke-width": 2.2 }, sul); t.textContent = name;
+    // três cidades importantes por estado (posições calculadas da latitude e longitude)
+    const CITIES = [
+      ["Curitiba", 577.8, 739.9], ["Londrina", 533.7, 688.9], ["Maringá", 515.9, 691.7, "end"],
+      ["Florianópolis", 594.7, 791.9], ["Joinville", 587.7, 760.9], ["Chapecó", 500.1, 780.0],
+      ["Caxias do Sul", 533.5, 829.6], ["Passo Fundo", 504.9, 807.9], ["Pelotas", 506.5, 891.9],
+    ];
+    // rotas pontilhadas do data center até cada cidade: o traço é desenhado, vira pontilhado em movimento
+    // e um ponto de dados percorre a rota em loop
+    const routes = el("g", { class: "map-routes" }, sul);
+    CITIES.forEach(([, x2, y2], i) => {
+      const dx = x2 - cx, dy = y2 - cy, len = Math.hypot(dx, dy) || 1;
+      let nx = -dy / len, ny = dx / len;
+      if ((nx < 0) !== (dx < -5)) { nx = -nx; ny = -ny; } // cidades a oeste curvam para oeste, as demais para leste
+      const bow = Math.min(16, len * 0.13);
+      const d = `M${cx} ${cy} Q${((cx + x2) / 2 + nx * bow).toFixed(1)} ${((cy + y2) / 2 + ny * bow).toFixed(1)} ${x2} ${y2}`;
+      const style = `--i:${i}`;
+      el("path", { d, class: "map-trace", pathLength: 1, style }, routes);
+      el("path", { d, class: "map-route", style }, routes);
+      if (RM) return;
+      const dot = el("circle", { r: 1.6, class: "map-flow", style }, routes);
+      el("animateMotion", { dur: `${(1.6 + len / 70).toFixed(2)}s`, begin: `${(i * 0.23).toFixed(2)}s`, repeatCount: "indefinite", path: d }, dot);
     });
+    CITIES.forEach(([name, x, y, anchor]) => {
+      el("circle", { cx: x, cy: y, r: 2.1, fill: "#17213f", stroke: "#fff", "stroke-width": 0.8 }, sul);
+      const t = el("text", { x: anchor ? x - 4 : x + 4, y: y + 2, "text-anchor": anchor || "start", class: "lbl-city", "font-size": 5.8, "stroke-width": 2.2 }, sul); t.textContent = name;
+    });
+    // Porto Alegre: fica a poucos quilômetros do data center, então entra sem rota, com o nome à esquerda
+    const [px, py] = pts.portoalegre;
+    el("circle", { cx: px, cy: py, r: 2.1, fill: "#17213f", stroke: "#fff", "stroke-width": 0.8 }, sul);
+    const poa = el("text", { x: px - 4, y: py - 0.8, "text-anchor": "end", class: "lbl-city", "font-size": 5.8, "stroke-width": 2.2 }, sul); poa.textContent = "Porto Alegre";
     // ponto do data center (sempre visível depois da animação)
     const pin = el("g", { class: "map-on" }, g);
     el("circle", { cx, cy, r: 5, class: "map-pulse" }, pin);

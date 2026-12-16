@@ -10,15 +10,15 @@ import pathlib, re, shutil
 
 # Endereço público do site: usado nas tags de compartilhamento (WhatsApp, LinkedIn etc.).
 # Trocar quando o domínio definitivo estiver no ar.
-SITE_URL = "https://parks-datacenters.netlify.app"
+SITE_URL = "https://parksdatacenters.netlify.app"
 
 root = pathlib.Path(__file__).parent
 src, public, dist = root / "src", root / "public", root / "dist"
 
 # Ordem das páginas no arquivo final (cada uma é um <section class="page" id="...">).
-ORDER = ["inicio", "data-center", "tier-iii", "colocation", "parks-cloud", "protecao", "sobre", "parceiros", "contato"]
+ORDER = ["inicio", "data-center", "disponibilidade", "colocation", "parks-cloud", "protecao", "sobre", "parceiros", "contato"]
 # Ordem dos scripts: as funções de core.js são usadas por todos; pages.js dá a partida.
-JS_FILES = ["mapdata.js", "core.js", "tech.js", "intro.js", "map.js", "tier.js", "pages.js"]
+JS_FILES = ["mapdata.js", "core.js", "tech.js", "intro.js", "map.js", "tier.js", "power.js", "pages.js"]
 
 pages = "\n".join((src / "pages" / f"{name}.html").read_text(encoding="utf-8") for name in ORDER)
 css = (src / "style.css").read_text(encoding="utf-8")
@@ -26,10 +26,11 @@ js = "\n".join((src / "js" / f).read_text(encoding="utf-8") for f in JS_FILES)
 shell = (src / "shell.html").read_text(encoding="utf-8")
 style, script = "<style>\n" + css + "\n</style>", "<script>\n" + js + "\n</script>"
 
-# Arquivos estáticos
-if dist.exists():
-    shutil.rmtree(dist)
-shutil.copytree(public, dist)
+# Arquivos estáticos. Esvazia dist/ sem apagar a pasta, para o serve.py continuar funcionando entre builds.
+dist.mkdir(exist_ok=True)
+for item in dist.iterdir():
+    shutil.rmtree(item) if item.is_dir() else item.unlink()
+shutil.copytree(public, dist, dirs_exist_ok=True)
 
 # Prévia no Claude (fragmento, sem <html>/<head>)
 artifact = shell.replace("<!--STYLE-->", style).replace("<!--PAGES-->", pages).replace("<!--SCRIPT-->", script)
@@ -56,7 +57,7 @@ base = ('<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
         'body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
-head = head.replace("<title>Parks Data Centers</title>", "<title>" + title + "</title>")
+head = re.sub(r"<title>.*?</title>", lambda m: "<title>" + title + "</title>", head, count=1)
 body = body.replace("<!--PAGES-->", pages).replace("<!--SCRIPT-->", script)
 full = ('<!doctype html>\n<html lang="pt-BR">\n<head>\n' + base + head.strip() + "\n" + social + style
         + "\n</head>\n<body>\n" + body.strip() + "\n</body>\n</html>\n")
